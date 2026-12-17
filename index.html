@@ -1179,6 +1179,9 @@ setInterval(()=>{
   $('#sum').textContent=fmt+' \u00b7 '+FITN[fit]+' \u00b7 '+$('#qual').selectedOptions[0].textContent.split(' (')[0]+' \u00b7 klip '+dm(en()-st())+' \u00b7 '+cues.length+' baris subtitle';
 },500);
 /* ---------- YouTube: judul/tag otomatis, jadwal, unggah ---------- */
+/* Tempel OAuth Client ID Anda di antara tanda kutip di bawah ini agar otomatis terisi setiap situs dibuka.
+   Client ID bukan rahasia. JANGAN menaruh Client Secret, API key, atau password di sini. */
+const DEFAULT_YT_CLIENT_ID='18132239520-7i7h9fgcubq8guiir5qar95b6d429oi4.apps.googleusercontent.com';
 let YI=[],YR=[],YT={token:null,exp:0},ytBusy=false,ytStop=false;
 const STOPW=new Set('yang dan di ke dari untuk dengan ini itu juga pada adalah akan atau karena tidak ada saya kita kami mereka dia anda kamu sudah belum bisa harus lebih sangat seperti sebagai dalam oleh agar supaya namun tetapi tapi kalau jika saat ketika masih hanya setiap semua para yaitu yakni nah oke jadi kan sih deh dong lah pun bapak ibu terus lagi kemudian sebuah banyak sekali apa bagaimana kenapa mau the and that this with for are was you have'.split(' '));
 const brandTags=()=>$('#ytFixTags').value.split(',').map(t=>t.trim()).filter(Boolean);
@@ -1232,8 +1235,9 @@ $('#ytGen').onclick=async()=>{if(YI.some(y=>y.edited)&&!await uiConfirm('Judul/t
 ['ytDate','ytT1','ytT2'].forEach(id=>$('#'+id).addEventListener('change',updSched));
 (()=>{const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');$('#ytDate').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})();
 $('#ytTz').textContent='Zona waktu: '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'lokal');
-try{const c=localStorage.getItem('kmbYtCid');if(c)$('#ytCid').value=c}catch(e){}
-$('#ytCid').addEventListener('input',()=>{try{localStorage.setItem('kmbYtCid',$('#ytCid').value.trim())}catch(e){}});
+$('#ytCid').value=DEFAULT_YT_CLIENT_ID;
+try{const c=localStorage.getItem('kmbYtCid');if(c&&!DEFAULT_YT_CLIENT_ID)$('#ytCid').value=c}catch(e){}
+['input','change','blur'].forEach(n=>$('#ytCid').addEventListener(n,()=>{try{localStorage.setItem('kmbYtCid',$('#ytCid').value.trim())}catch(e){}}));
 
 /* otorisasi Google */
 function loadGsi(){
