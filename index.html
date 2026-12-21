@@ -1181,8 +1181,7 @@ setInterval(()=>{
 /* ---------- YouTube: judul/tag otomatis, jadwal, unggah ---------- */
 /* Tempel OAuth Client ID Anda di antara tanda kutip di bawah ini agar otomatis terisi setiap situs dibuka.
    Client ID bukan rahasia. JANGAN menaruh Client Secret, API key, atau password di sini. */
-const DEFAULT_YT_CLIENT_ID='18132239520-7i7h9fgcubq8guiir5qar95b6d429oi4.apps.googleusercontent.com';
-const DEFAULT_YT_CLIENT_ID='AQ.Ab8RN6KNlAVF6sRD7aETiLmzAplfWD9Xz7jyZoR8PL7SBZTvew';
+const DEFAULT_YT_CLIENT_ID='18132239520-7i7h9fgcubq8guiir5qar95b6d429oi4.apps.googleusercontent.com','AQ.Ab8RN6KNlAVF6sRD7aETiLmzAplfWD9Xz7jyZoR8PL7SBZTvew';
 let YI=[],YR=[],YT={token:null,exp:0},ytBusy=false,ytStop=false;
 const STOPW=new Set('yang dan di ke dari untuk dengan ini itu juga pada adalah akan atau karena tidak ada saya kita kami mereka dia anda kamu sudah belum bisa harus lebih sangat seperti sebagai dalam oleh agar supaya namun tetapi tapi kalau jika saat ketika masih hanya setiap semua para yaitu yakni nah oke jadi kan sih deh dong lah pun bapak ibu terus lagi kemudian sebuah banyak sekali apa bagaimana kenapa mau the and that this with for are was you have'.split(' '));
 const brandTags=()=>$('#ytFixTags').value.split(',').map(t=>t.trim()).filter(Boolean);
